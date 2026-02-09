@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  campaigner-platform:
+    build: .
+    container_name: campaigner-core
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+    environment:
+      - ENVIRONMENT=local
+    restart: unless-stopped

@@ -1,0 +1,123 @@
+
+==================================================
+Creating Campaign
+==================================================
+Campaign Created: a1769207-d2b1-471f-be77-5fcffbddab36
+
+==================================================
+Running Agent: copywriter
+==================================================
+Result for copywriter: True
+Explanation: Generated Tech-savvy & Direct content using email_v1.
+
+==================================================
+Running Agent: brand_guardian
+==================================================
+Result for brand_guardian: True
+Explanation: Cumple con las Guías de Marca
+
+==================================================
+Running Agent: legal_compliance
+==================================================
+Result for legal_compliance: True
+Explanation: Cumple con Legales
+
+==================================================
+Running Agent: designer
+==================================================
+Result for designer: True
+Explanation: Diseño generado para Electro / Email
+
+==================================================
+Running Agent: campaign_qa
+==================================================
+Result for campaign_qa: True
+Explanation: Listo para Lanzamiento
+
+==================================================
+Checking Campaign State
+==================================================
+Agent Outputs Keys: ['copywriter', 'brand_guardian', 'legal_compliance', 'designer', 'campaign_qa']
+
+==================================================
+Running CRM Engineer (Logic Check)
+==================================================
+{
+  "request_id": "8a9b32d0-3e29-420a-8aad-2eb20ea005b7",
+  "success": true,
+  "data": {
+    "validation": {
+      "audience_size": 50000,
+      "data_quality_score": 0.98,
+      "workflow_score": 0.966,
+      "technical_flags": []
+    }
+  },
+  "error": null,
+  "governance": {
+    "confidence_score": 0.966,
+    "explanation": "An\u00e1lisis de Scoring: Confianza Promedio 0.97 (Umbral 0.7). Validaciones t\u00e9cnicas aprobadas.",
+    "policy_checks": [
+      "Scoring de Flujo",
+      "L\u00edmites T\u00e9cnicos"
+    ],
+    "fallback_triggered": false
+  },
+  "metadata": {
+    "agent_name": "crm_engineer",
+    "agent_version": "2.0.0",
+    "model_used": null,
+    "execution_time_ms": 120.0,
+    "token_usage": null,
+    "timestamp": "2026-02-07T15:56:14.667022"
+  }
+}
+CRM Engineer Passed!
+
+==================================================
+Running Audience Optimizer
+==================================================
+{
+  "request_id": "57b2c4cf-5a0d-4b01-ab4e-eb01ba60c58e",
+  "success": true,
+  "data": {
+    "optimization": {
+      "original_audience": 50000,
+      "optimized_audience": 46000,
+      "removed_segments": [
+        "Emails Compartidos",
+        "Inactivos > 180 d\u00edas"
+      ],
+      "optimal_send_time": "2026-02-08T10:00:00",
+      "selected_segments": [
+        "Entusiastas Tecno",
+        "Home Office",
+        "Gamers"
+      ],
+      "lift_prediction": "+15% Tasa de Apertura"
+    }
+  },
+  "error": null,
+  "governance": {
+    "confidence_score": 0.95,
+    "explanation": "Segmentaci\u00f3n adaptada para Electro. Timing \u00d3ptimo.",
+    "policy_checks": [
+      "Verificaci\u00f3n de Timing",
+      "Alineaci\u00f3n de Categor\u00eda"
+    ],
+    "fallback_triggered": false
+  },
+  "metadata": {
+    "agent_name": "audience_optimizer",
+    "agent_version": "2.0.0",
+    "model_used": null,
+    "execution_time_ms": 250.0,
+    "token_usage": null,
+    "timestamp": "2026-02-07T15:56:16.744269"
+  }
+}
+
+==================================================
+Approving Campaign
+==================================================
+Approval Result: 200

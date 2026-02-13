@@ -31,11 +31,12 @@ class DesignerAgent(GenericMockAgent):
             request_id=input_data.request_id,
             success=True,
             data={
+                "image_url": assets["hero_banner"], # Added for frontend display
                 "design_specs": {
                     "palette": palette,
                     "layout": layout,
                     "assets": assets,
-                    "layout_type": layout # Added for frontend compatibility
+                    "layout_type": layout
                 }
             },
             governance=GovernanceBlock(

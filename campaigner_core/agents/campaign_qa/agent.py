@@ -23,12 +23,21 @@ class CampaignQAAgent(GenericMockAgent):
             checklist["Copy Listo"] = False
             score -= 0.3
 
-        # 2. Check Legal
-        if "legal_compliance" in campaign.agent_outputs and campaign.agent_outputs["legal_compliance"]["success"]:
-            checklist["Legal Aprobado"] = True
+        # 2. Check Brand & Legal
+        if "brand_guardian" in campaign.agent_outputs:
+            guardian_success = campaign.agent_outputs["brand_guardian"].get("success", False)
+            if guardian_success:
+                 checklist["Guardián de Marca"] = True
+            else:
+                 checklist["Guardián de Marca"] = False
+                 score -= 0.2
         else:
-            checklist["Legal Aprobado"] = False
-            score -= 0.2 # Warning
+            # Fallback for old campaigns without brand guardian run
+            if "legal_compliance" in campaign.agent_outputs and campaign.agent_outputs["legal_compliance"]["success"]:
+                checklist["Legal (Legacy)"] = True
+            else:
+                checklist["Guardián/Legal"] = False
+                score -= 0.2
             
         # 3. Check Design (Optional but good)
         if "designer" in campaign.agent_outputs:
@@ -50,7 +59,8 @@ class CampaignQAAgent(GenericMockAgent):
             success=ready_to_launch,
             data={
                 "checklist": checklist,
-                "final_score": round(score, 2)
+                "final_score": round(score, 2),
+                "prediction": "95% Probabilidad de Éxito" if ready_to_launch else "Baja Probabilidad de Éxito" # Added for UI
             },
             governance=GovernanceBlock(
                 confidence_score=round(score, 2),

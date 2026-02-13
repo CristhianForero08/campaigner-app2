@@ -48,30 +48,30 @@ class ContentGenerator:
         }
 
     def _determine_tone(self, campaign: Campaign) -> str:
-        base_tone = "Professional"
+        base_tone = "Profesional"
         if campaign.category in [CategoryType.BELLEZA, CategoryType.MODA]:
-            base_tone = "Inspirational & Elegant"
+            base_tone = "Inspirador & Elegante"
         elif campaign.category == CategoryType.ELECTRO:
-            base_tone = "Tech-savvy & Direct"
+            base_tone = "Tecnológico & Directo"
         elif campaign.category == CategoryType.DEPORTES:
-            base_tone = "Energetic & Motivating"
+            base_tone = "Energético & Motivador"
             
         if campaign.type.value == "Casa":
-            base_tone += " (Internal/Informative)"
-        if "urgency" in (campaign.comment or "").lower():
-            base_tone += " + Urgent"
+            base_tone += " (Interno/Informativo)"
+        if "urgency" in (campaign.comment or "").lower() or "urgencia" in (campaign.comment or "").lower():
+            base_tone += " + Urgente"
             
         return base_tone
 
     def _generate_rich_message(self, campaign: Campaign, tone: str, ctx: Dict) -> Dict:
         # Simulating LLM
-        subject = f"[{ctx['type']}] {ctx['brand']}: Exclusive for {ctx['segment']}"
+        subject = f"[{ctx['type']}] {ctx['brand']}: Exclusivo para {ctx['segment']}"
         if ctx['type'] == "Casa":
-            subject = f"Friendly Reminder from {ctx['brand']}"
+            subject = f"Recordatorio Amistoso de {ctx['brand']}"
 
-        body = (f"Hello {ctx['segment']}! We know you love {ctx['category']}. "
-                f"That's why {ctx['brand']} has prepared this {ctx['subchannel']} specially for you. "
-                f"Context: {ctx['comment']}. Tone: {tone}.")
+        body = (f"¡Hola {ctx['segment']}! Sabemos que te encanta {ctx['category']}. "
+                f"Por eso {ctx['brand']} ha preparado este {ctx['subchannel']} especialmente para ti. "
+                f"Contexto: {ctx['comment']}. Tono: {tone}.")
         
         html_preview = f"""
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; border: 1px solid #ddd; border-radius: 8px; overflow: hidden;">
@@ -83,26 +83,26 @@ class ContentGenerator:
                 <h2 style="color: #444;">{subject}</h2>
                 <p style="line-height: 1.6; color: #555;">{body}</p>
                 <div style="text-align: center; margin-top: 30px;">
-                    <a href="{ctx['link']}" style="background-color: #007bff; color: white; padding: 12px 24px; text-decoration: none; border-radius: 4px; font-weight: bold;">Buy Now</a>
+                    <a href="{ctx['link']}" style="background-color: #ACD900; color: #1a1a1a; padding: 12px 24px; text-decoration: none; border-radius: 4px; font-weight: bold;">Comprar Ahora</a>
                 </div>
             </div>
             <div style="background-color: #eee; padding: 15px; text-align: center; font-size: 12px; color: #888;">
-                <p>Sent to {ctx['segment']} • <a href="#">Unsubscribe</a></p>
+                <p>Enviado a {ctx['segment']} • <a href="#">Desuscribirse</a></p>
             </div>
         </div>
         """
 
         return {
             "subject": subject,
-            "preheader": f"Open inside to see {ctx['category']} deals for {ctx['segment']}",
-            "title": f"The Best of {ctx['brand']}",
+            "preheader": f"Abre para ver ofertas de {ctx['category']} para {ctx['segment']}",
+            "title": f"Lo Mejor de {ctx['brand']}",
             "body": body,
-            "cta_primary": "Shop Now",
+            "cta_primary": "Comprar Ahora",
             "html_preview": html_preview  # For visualization/download
         }
 
     def _generate_short_message(self, campaign: Campaign, tone: str, ctx: Dict) -> Dict:
         prefix = f"[{ctx['type']}] " if ctx['type'] == "Casa" else ""
         return {
-            "body": f"{prefix}{ctx['brand']}: Hey {ctx['segment']}! Don't miss our {ctx['category']} offers. {ctx['comment']} {ctx['link']}"
+            "body": f"{prefix}{ctx['brand']}: ¡Hola {ctx['segment']}! No te pierdas nuestras ofertas de {ctx['category']}. {ctx['comment']} {ctx['link']}"
         }

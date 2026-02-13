@@ -8,7 +8,7 @@ from campaigner_core.infra.persistence import repo
 class BrandGuardianAgent(GenericMockAgent):
     def __init__(self, config: AgentConfig):
         super().__init__(config, agent_name="brand_guardian")
-        self.forbidden_words = ["spam", "junk", "estafa", "100% free", "garantizado"]
+        self.forbidden_words = ["spam", "basura", "estafa", "100% gratis", "garantizado", "sin costo", "clickbait"]
 
     def process(self, input_data: AgentInput) -> AgentResult:
         # Load Campaign
@@ -56,7 +56,8 @@ class BrandGuardianAgent(GenericMockAgent):
                 "issues": issues,
                 "validation": { # Added for frontend compatibility
                      "tone_match": True,
-                     "forbidden_words_found": issues
+                     "forbidden_words_found": issues,
+                     "legal_check": len(issues) == 0 # Simple logic for now
                 }
             },
             governance=GovernanceBlock(

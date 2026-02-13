@@ -1,38 +1,42 @@
+import sys
+import os
+sys.path.append(os.path.abspath(os.path.dirname(__file__)))
+
+from campaigner_core.orchestrator.registry import registry
 from campaigner_core.config.settings import settings
-from campaigner_core.core.interfaces import AgentInterface
-import importlib
 
-print("Settings Loaded:", settings.agents.keys())
-
+print("=== Agent Registry Diagnostic ===\n")
+print(f"Total agents in config: {len(settings.agents)}")
+print(f"Enabled agents in config:")
 for name, config in settings.agents.items():
-    if not config.enabled:
-        print(f"Skipping {name} (Disabled)")
-        continue
+    print(f"  - {name}: enabled={config.enabled}, provider={config.provider}")
 
-    print(f"\n--- Checking {name} ---")
-    module_path = f"campaigner_core.agents.{name}.agent"
+print(f"\n=== Registered Agents in Registry ===")
+print(f"Total registered: {len(registry.list_agents())}")
+for agent_name in registry.list_agents():
     try:
-        module = importlib.import_module(module_path)
-        print(f"Imported {module_path}")
-        
-        found = False
-        for attr_name in dir(module):
-            attr = getattr(module, attr_name)
-            if isinstance(attr, type) and issubclass(attr, AgentInterface) and attr is not AgentInterface:
-                print(f"  Found candidate: {attr_name}")
-                print(f"    Module: {attr.__module__}")
-                print(f"    Expected: {module.__name__}")
-                
-                if attr.__module__ == module.__name__:
-                    print("    [MATCH!]")
-                    found = True
-                else:
-                    print("    [Module mismatch (Imported?)]")
-        
-        if not found:
-            print("  [NO VALID AGENT CLASS FOUND]")
-
+        agent = registry.get_agent(agent_name)
+        print(f"  ✓ {agent_name} (v{agent.get_version()})")
     except Exception as e:
-        print(f"  [Import Error]: {e}")
-        with open("error.log", "w", encoding="utf-8") as f:
-            f.write(str(e))
+        print(f"  ✗ {agent_name}: {e}")
+
+print(f"\n=== Testing campaign_creation Specifically ===")
+try:
+    agent = registry.get_agent("campaign_creation")
+    print(f"✓ campaign_creation found: {agent}")
+    print(f"  Name: {agent.get_name()}")
+    print(f"  Version: {agent.get_version()}")
+except Exception as e:
+    print(f"✗ campaign_creation NOT found")
+    print(f"  Error: {e}")
+
+# Try to manually load it
+print(f"\n=== Attempting Manual Import ===")
+try:
+    from campaigner_core.agents.campaign_creation.agent import CampaignCreationAgent
+    print(f"✓ CampaignCreationAgent class imported successfully")
+    print(f"  Class: {CampaignCreationAgent}")
+except Exception as e:
+    print(f"✗ Import failed: {e}")
+    import traceback
+    traceback.print_exc()

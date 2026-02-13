@@ -44,17 +44,22 @@ class CopywriterAgent(AgentInterface):
             if input_data.mode == AgentMode.DEGRADED or not self.config.enabled:
                 # Fallback
                 generated_content = {
-                    "text": "Fallback content due to degraded mode.", 
+                    "text": "Contenido de respaldo debido a modo degradado.", 
                     "template": "fallback_v1"
                 }
-                explanation = "Generated using rules only (Degraded Mode)."
+                explanation = "Generado usando solo reglas (Modo Degradado)."
                 confidence = 1.0
                 fallback = True
             else:
                 # "AI" Generation
                 result_raw = self.generator.generate(campaign)
                 generated_content = result_raw["final_content"]
-                explanation = f"Generated {result_raw['tone_applied']} content using {result_raw['template_used']}."
+                
+                # Check for image context from Designer
+                image_context = input_data.context.get("image_url") if input_data.context else None
+                image_note = " con contexto visual del Diseñador" if image_context else ""
+                
+                explanation = f"Contenido {result_raw['tone_applied']} generado usando {result_raw['template_used']}{image_note}."
                 confidence = 0.88 # Mock score
                 fallback = False
 

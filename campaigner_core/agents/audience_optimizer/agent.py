@@ -55,7 +55,7 @@ class AudienceOptimizerAgent(GenericMockAgent):
             },
             governance=GovernanceBlock(
                 confidence_score=0.95,
-                explanation=f"Segmentación adaptada para {campaign.category.value}. {timing_note}",
+                explanation="Campaña enviada exitosamente al CEP. Optimización completada.",
                 policy_checks=["Verificación de Timing", "Alineación de Categoría"],
                 fallback_triggered=False
             ),

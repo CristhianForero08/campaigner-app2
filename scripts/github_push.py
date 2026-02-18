@@ -64,12 +64,29 @@ def main():
         # Intentamos push normal
         run_command(f"git push origin {current_branch}")
         print("¡Éxito! Cambios subidos correctamente.")
-    except Exception:
-        print("Error en push. Verificando si es necesario un pull...")
-        # Aquí podríamos implementar la lógica de auto-corrección sugerida en la directiva
-        # Por ahora, fallamos y pedimos intervención manual o actualizamos directiva
-        print("Fallo el push. Es probable que necesites hacer 'git pull' primero.")
-        sys.exit(1)
+    except Exception as e:
+        # Recuperamos el error capturado en run_command (que ahora devuelve stderr si check=False, pero aquí falla antes)
+        # Re-implementamos la captura para ser más específicos
+        result = subprocess.run(
+            f"git push origin {current_branch}",
+            shell=True,
+            text=True,
+            capture_output=True,
+            cwd=os.getcwd()
+        )
+        if result.returncode != 0:
+            print(f"Error en push (Código {result.returncode}):")
+            print(result.stderr)
+            
+            if "403" in result.stderr:
+                print("\n[DIAGNÓSTICO] Error 403: Problema de autenticación/permisos.")
+                print("Por favor, verifica tus credenciales o token (PAT).")
+                print("Intenta ejecutar 'git credential-manager diagnose' si está disponible.")
+            elif "fetch first" in result.stderr:
+                print("\n[DIAGNÓSTICO] El remoto tiene cambios que no tienes localmente.")
+                print("Intenta hacer 'git pull --rebase' antes de subir.")
+                
+            sys.exit(1)
 
 if __name__ == "__main__":
     main()

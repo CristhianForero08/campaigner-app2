@@ -43,6 +43,14 @@ def main():
          sys.exit(1)
     print(f"Rama actual: {current_branch}")
 
+    # 2.1 Debug: Mostrar credenciales configuradas
+    print("--- Información de Usuario Local ---")
+    user_name = run_command("git config user.name", check=False)
+    user_email = run_command("git config user.email", check=False)
+    print(f"Git User: {user_name}")
+    print(f"Git Email: {user_email}")
+    print("------------------------------------")
+
     # 3. Añadir Cambios
     print("3. Añadiendo todos los cambios (git add .)...")
     run_command("git add .")

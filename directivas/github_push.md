@@ -1,0 +1,28 @@
+# Directiva: Push a GitHub
+
+## Objetivo
+Automatizar el proceso de subir cambios locales al repositorio remoto de GitHub para asegurar que el código esté siempre respaldado y actualizado.
+
+## Entradas (Inputs)
+- Repositorio local con cambios pendientes (modificados o nuevos archivos).
+- Acceso configurado a GitHub (SSH o Credential Manager).
+- Mensaje de commit (opcional, generado automáticamente si no se provee).
+
+## Pasos (Lógica)
+1.  **Verificar Estado**: Ejecutar `git status` para ver si hay cambios.
+2.  **Validar Rama**: Identificar la rama actual (generalmente `main` o `master`).
+3.  **Añadir Cambios**: Ejecutar `git add .` para incluir todos los cambios.
+4.  **Confirmar Cambios (Commit)**:
+    - Generar un mensaje de commit con timestamp si no se provee uno específico.
+    - Ejecutar `git commit -m "[mensaje]"`.
+5.  **Subir Cambios (Push)**:
+    - Ejecutar `git push origin [rama_actual]`.
+6.  **Verificar Salida**: Confirmar que el comando push fue exitoso (código de salida 0).
+
+## Salidas (Outputs)
+- Cambios reflejados en el repositorio remoto.
+- Mensaje de confirmación en consola.
+
+## Restricciones y Casos Borde (Memoria)
+- **Nota**: Si `git push` falla por falta de sincronización (cambios remotos no traídos), el script debe fallar y sugerir un `git pull --rebase`. No forzar el push (`--force`) automáticamente.
+- **Advertencia**: No subir archivos sensibles. Asegurarse de que `.gitignore` esté configurado correctamente antes de ejecutar.

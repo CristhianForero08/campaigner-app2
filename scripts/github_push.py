@@ -41,46 +41,51 @@ def main():
     current_remote = run_command("git remote get-url origin")
     print(f"Remote actual: {current_remote}")
 
-    # 1. Verificar Estado
-    print("1. Verificando estado del repositorio...")
-    status = run_command("git status --porcelain")
-    
-    if not status:
-        print("No hay cambios para subir. Todo limpio.")
-        sys.exit(0)
-
-    print("Cambios detectados:")
-    print(status)
-    
-    # 2. Validar Rama
+    # 1.0 Obtener Rama Actual
     current_branch = run_command("git branch --show-current")
     if not current_branch:
          print("Error: No se pudo determinar la rama actual.")
          sys.exit(1)
     print(f"Rama actual: {current_branch}")
 
-    # 2.1 Debug: Mostrar credenciales configuradas
-    print("--- Información de Usuario Local ---")
-    user_name = run_command("git config user.name", check=False)
-    user_email = run_command("git config user.email", check=False)
-    print(f"Git User: {user_name}")
-    print(f"Git Email: {user_email}")
-    print("------------------------------------")
-
-    # 3. Añadir Cambios
-    print("3. Añadiendo todos los cambios (git add .)...")
-    run_command("git add .")
-
-    # 4. Confirmar Cambios
-    timestamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-    commit_message = f"Auto-commit: Actualización del {timestamp}"
+    # 1. Verificar Estado
+    print("1. Verificando estado del repositorio...")
+    status = run_command("git status --porcelain")
     
-    # Verificar si el usuario pasó un mensaje como argumento (opcional para el futuro)
-    if len(sys.argv) > 1:
-        commit_message = sys.argv[1]
+    # 1.1 Verificar si tenemos commits sin subir
+    # Primero hacemos fetch para tener la info actualizada del remoto
+    print("   Sincronizando con remote (git fetch)...")
+    run_command("git fetch origin", check=False)
+    
+    # Revisamos si nuestra rama está adelantada a origin
+    unpushed_commits = run_command(f"git log origin/{current_branch}..HEAD --oneline", check=False)
 
-    print(f"4. Confirmando cambios: '{commit_message}'...")
-    run_command(f'git commit -m "{commit_message}"')
+    if not status and not unpushed_commits:
+        print("No hay cambios para subir (ni locales ni commits pendientes). Todo limpio.")
+        sys.exit(0)
+
+    if status:
+        print("Cambios detectados en working directory:")
+        print(status)
+        
+        # 3. Añadir Cambios
+        print("3. Añadiendo todos los cambios (git add .)...")
+        run_command("git add .")
+
+        # 4. Confirmar Cambios
+        timestamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        commit_message = f"Auto-commit: Actualización del {timestamp}"
+        
+        # Verificar si el usuario pasó un mensaje como argumento
+        if len(sys.argv) > 1:
+            commit_message = sys.argv[1]
+
+        print(f"4. Confirmando cambios: '{commit_message}'...")
+        run_command(f'git commit -m "{commit_message}"')
+    else:
+        print("No hay cambios locales, pero sí commits pendientes por subir.")
+
+    # 5. Subir Cambios
 
     # 5. Subir Cambios
     print(f"5. Subiendo cambios a origin/{current_branch}...")

@@ -9,7 +9,11 @@ Automatizar el proceso de subir cambios locales al repositorio remoto de GitHub 
 - Mensaje de commit (opcional, generado automáticamente si no se provee).
 
 ## Pasos (Lógica)
-1.  **Verificar Estado**: Ejecutar `git status` para ver si hay cambios.
+1.  **Verificar Estado**:
+    - Ejecutar `git fetch origin` para actualizar referencias.
+    - Verificar si hay cambios locales (`git status`).
+    - Verificar si hay commits pendientes de subir (`git log origin/main..HEAD`).
+    - Si no hay ninguno, salir exitosamente.
 2.  **Validar Remote**: Asegurarse de que el remote `origin` apunte al repositorio correcto.
 3.  **Validar Rama**: Identificar la rama actual (generalmente `main` o `master`).
 3.  **Añadir Cambios**: Ejecutar `git add .` para incluir todos los cambios.

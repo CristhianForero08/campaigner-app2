@@ -28,4 +28,7 @@ Automatizar el proceso de subir cambios locales al repositorio remoto de GitHub 
 - **Nota**: Si `git push` falla por falta de sincronización (cambios remotos no traídos), el script debe fallar y sugerir un `git pull --rebase`. No forzar el push (`--force`) automáticamente.
 - **Advertencia**: No subir archivos sensibles. Asegurarse de que `.gitignore` esté configurado correctamente antes de ejecutar.
 - **Autenticación**: Si se recibe un error 403 (Forbidden), verificar las credenciales locales o el token de acceso personal (PAT). El script no puede resolver problemas de autenticación interactiva.
-- **Conflicto de Credenciales**: Si el error dice "Permission to ... denied to [usuario_incorrecto]", significa que Git está usando credenciales cacheadas de otra cuenta. Se debe limpiar el Credential Manager o re-autenticarse.
+- **Conflicto de Credenciales**: Si el error dice "Permission to ... denied to [usuario_incorrecto]", significa que Git está usando credenciales cacheadas de otra cuenta (Credential Manager). **Cambiar el remote no soluciona esto**. Se debe limpiar el Credential Manager de Windows:
+    1.  Panel de Control -> Cuentas de Usuario -> Administrador de Credenciales.
+    2.  Credenciales de Windows -> Buscar `git:https://github.com`.
+    3.  Eliminar o Editar la entrada para poner el usuario correcto.

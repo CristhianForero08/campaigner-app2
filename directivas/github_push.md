@@ -10,7 +10,8 @@ Automatizar el proceso de subir cambios locales al repositorio remoto de GitHub 
 
 ## Pasos (Lógica)
 1.  **Verificar Estado**: Ejecutar `git status` para ver si hay cambios.
-2.  **Validar Rama**: Identificar la rama actual (generalmente `main` o `master`).
+2.  **Validar Remote**: Asegurarse de que el remote `origin` apunte al repositorio correcto.
+3.  **Validar Rama**: Identificar la rama actual (generalmente `main` o `master`).
 3.  **Añadir Cambios**: Ejecutar `git add .` para incluir todos los cambios.
 4.  **Confirmar Cambios (Commit)**:
     - Generar un mensaje de commit con timestamp si no se provee uno específico.
@@ -27,3 +28,4 @@ Automatizar el proceso de subir cambios locales al repositorio remoto de GitHub 
 - **Nota**: Si `git push` falla por falta de sincronización (cambios remotos no traídos), el script debe fallar y sugerir un `git pull --rebase`. No forzar el push (`--force`) automáticamente.
 - **Advertencia**: No subir archivos sensibles. Asegurarse de que `.gitignore` esté configurado correctamente antes de ejecutar.
 - **Autenticación**: Si se recibe un error 403 (Forbidden), verificar las credenciales locales o el token de acceso personal (PAT). El script no puede resolver problemas de autenticación interactiva.
+- **Conflicto de Credenciales**: Si el error dice "Permission to ... denied to [usuario_incorrecto]", significa que Git está usando credenciales cacheadas de otra cuenta. Se debe limpiar el Credential Manager o re-autenticarse.

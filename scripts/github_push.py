@@ -24,7 +24,23 @@ def run_command(command, check=True):
         return e.stderr
 
 def main():
+    TARGET_REMOTE = "https://github.com/CristhianForero08/campaigner-app2.git"
+
     print("Leyendo directiva para Push a GitHub...")
+    
+    # 0. Configurar Remote (Paso Nuevo: 'Desde Ceros')
+    print(f"0. Configurando remote origin a: {TARGET_REMOTE}")
+    try:
+        # Intentamos set-url primero (si ya existe)
+        run_command(f"git remote set-url origin {TARGET_REMOTE}")
+    except Exception:
+        # Si falla (ej. no existe origin), lo añadimos
+        run_command(f"git remote add origin {TARGET_REMOTE}", check=False)
+    
+    # Verificar que quedó bien
+    current_remote = run_command("git remote get-url origin")
+    print(f"Remote actual: {current_remote}")
+
     # 1. Verificar Estado
     print("1. Verificando estado del repositorio...")
     status = run_command("git status --porcelain")
